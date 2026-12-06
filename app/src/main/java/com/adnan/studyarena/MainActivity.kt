@@ -3,16 +3,23 @@ package com.adnan.studyarena
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.print.PrintAttributes
 import android.print.PrintManager
 import android.webkit.*
+import org.json.*
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
+    private lateinit var web: WebView
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val web = WebView(this).apply {
+        web = WebView(this).apply {
             setBackgroundColor(0xFFF1F5F9.toInt())
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
@@ -21,19 +28,70 @@ class MainActivity : Activity() {
         }
         setContentView(web)
     }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 888 && resultCode == RESULT_OK && data?.data != null) {
+            val txt = runCatching {
+                contentResolver.openInputStream(data.data!!)?.bufferedReader()?.use { it.readText() } ?: ""
+            }.getOrDefault("")
+            val safe = JSONObject.quote(txt.take(15000))
+            web.post { web.evaluateJavascript("window.onFileLoaded($safe)", null) }
+        }
+    }
 }
 
 class ArenaBridge(private val act: Activity, private val web: WebView) {
     private val prefs = act.getSharedPreferences("study_arena_prefs", Context.MODE_PRIVATE)
+    private val exec = Executors.newSingleThreadExecutor()
 
     @JavascriptInterface fun saveData(json: String) { prefs.edit().putString("arena_data", json).apply() }
     @JavascriptInterface fun loadData(): String = prefs.getString("arena_data", "") ?: ""
 
+    @JavascriptInterface fun pickTextFile() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "text/*"
+        }
+        act.startActivityForResult(intent, 888)
+    }
+
+    @JavascriptInterface fun generateMcqs(apiKey: String, sourceText: String, topic: String, count: Int) {
+        exec.execute {
+            try {
+                val prompt = "Create $count Bengali HSC-level multiple choice questions from the following text. Topic: '$topic'. Return ONLY a JSON array where each object has: q (question string), opts (array of 4 option strings), ans (integer 0-3), topic (string), exp (short Bengali explanation). Text:\n" + sourceText.take(12000)
+                val body = JSONObject().apply {
+                    put("contents", JSONArray().put(JSONObject().put("parts", JSONArray().put(JSONObject().put("text", prompt)))))
+                    put("generationConfig", JSONObject().put("responseMimeType", "application/json"))
+                }
+                val url = URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey.trim()}")
+                val conn = (url.openConnection() as HttpURLConnection).apply {
+                    requestMethod = "POST"; doOutput = true; connectTimeout = 15000; readTimeout = 30000
+                    setRequestProperty("Content-Type", "application/json")
+                }
+                conn.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
+                val code = conn.responseCode
+                val resp = (if (code in 200..299) conn.inputStream else conn.errorStream).bufferedReader().readText()
+                conn.disconnect()
+                if (code !in 200..299) {
+                    web.post { web.evaluateJavascript("window.onAiError(${JSONObject.quote("API Error $code: Check your Gemini Key")})", null) }
+                    return@execute
+                }
+                val text = JSONObject(resp).getJSONArray("candidates").getJSONObject(0).getJSONObject("content").getJSONArray("parts").getJSONObject(0).getString("text").trim()
+                val clean = text.removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
+                val arr = JSONArray(clean)
+                web.post { web.evaluateJavascript("window.onAiMcqs($arr)", null) }
+            } catch (e: Exception) {
+                web.post { web.evaluateJavascript("window.onAiError(${JSONObject.quote("Error: ${e.message ?: "Failed"}")})", null) }
+            }
+        }
+    }
+
     @JavascriptInterface fun printResult() {
         web.post {
             val pm = act.getSystemService(Context.PRINT_SERVICE) as PrintManager
-            val adapter = web.createPrintDocumentAdapter("Study_Arena_Result")
-            pm.print("Study arena Result Sheet", adapter, PrintAttributes.Builder().build())
+            pm.print("Study arena Result Sheet", web.createPrintDocumentAdapter("Study_Arena_Result"), PrintAttributes.Builder().build())
         }
     }
 }
