@@ -59,7 +59,7 @@ class ArenaBridge(private val act: Activity, private val web: WebView) {
                 val m = models.getJSONObject(i)
                 val name = m.optString("name", "")
                 val methods = m.optJSONArray("supportedGenerationMethods")?.toString() ?: ""
-                if (methods.contains("generateContent") && name.contains("gemini")) {
+                if (methods.contains("generateContent") && name.contains("gemini") && !name.contains("tts") && !name.contains("image") && !name.contains("audio") && !name.contains("robotics")) {
                     if (name.contains("flash")) return name
                     if (fallback.isEmpty()) fallback = name
                 }
