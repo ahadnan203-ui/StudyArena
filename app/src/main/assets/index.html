@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study arena — MCQ &amp; Revision</title><style>
+:root{--bg:#f1f5f9;--card:#ffffff;--card2:#e2e8f0;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--pri:#4f46e5;--sec:#059669;--amb:#d97706;--rose:#e11d48}
+body.dark{--bg:#0b1120;--card:#131c31;--card2:#1b2744;--border:#263659;--text:#f8fafc;--muted:#94a3b8;--pri:#6366f1;--sec:#10b981}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);padding:14px 14px 86px;min-height:100vh}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+h1{font-size:19px;font-weight:800}.sub{font-size:11.5px;color:var(--muted)}.pill{background:var(--card);border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:11.5px;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:11px;display:flex;justify-content:space-between;align-items:center}
+.kpi-v{font-size:18px;font-weight:800;color:var(--pri)}.kpi-l{font-size:11px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inp,select,textarea{width:100%;padding:9px 11px;border-radius:11px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;margin:4px 0 10px}
+.btn{padding:11px 14px;border:none;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-weight:800;font-size:13px}
+.btn-sec{padding:8px 12px;border-radius:11px;background:var(--card2);border:1px solid var(--border);color:var(--text);font-size:12px;font-weight:700}
+.btn-del{padding:6px 10px;border-radius:9px;background:rgba(225,29,72,.12);border:1px solid rgba(225,29,72,.3);color:var(--rose);font-size:11.5px;font-weight:700}
+.opt{width:100%;text-align:left;padding:12px;border-radius:14px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:13.5px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.opt.sel{border-color:var(--pri);background:rgba(79,70,229,.12)}.opt.ok{border-color:var(--sec);background:rgba(5,150,105,.14);color:var(--sec)}.opt.bad{border-color:var(--rose);background:rgba(225,29,72,.14);color:var(--rose)}
+.obadge{width:26px;height:26px;border-radius:8px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0}
+.prog{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:8px 0}.prog-in{height:100%;background:var(--pri);transition:width .25s}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px;z-index:40}
+.nb{background:transparent;border:none;color:var(--muted);font-size:11px;font-weight:700;padding:5px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nb.on{color:var(--pri);background:var(--card2)}.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:12px;font-weight:700;display:none;z-index:99}
+.hidden{display:none!important}
+@media print{body{background:#fff!important;color:#000!important;padding:0}.nav,.hdr,.no-print{display:none!important}.card{border:1px solid #ccc!important}}
+</style></head><body>
+<div class="hdr"><div class="brand"><div class="logo">S</div><div><h1>Study arena</h1><div class="sub">HSC MCQ, স্মার্ট রিভিশন ও রেজাল্ট</div></div></div>
+<div style="display:flex;gap:6px;align-items:center"><div id="xpPill" class="pill">⚡ ০ XP</div><button id="sndBtn" class="btn-sec">🔊</button><button id="thmBtn" class="btn-sec">🌓</button></div></div>
+
+<div class="kpis no-print">
+  <div class="kpi"><div><div class="kpi-l">প্রশ্নব্যাংক</div><div id="kQ" class="kpi-v">০ টি</div></div><span>📝</span></div>
+  <div class="kpi"><div><div class="kpi-l">উইক প্রশ্ন</div><div id="kW" class="kpi-v" style="color:var(--rose)">০ টি</div></div><span>🎯</span></div>
+</div>
+
+<div id="vSetup">
+  <div class="card">
+    <h3 style="margin-bottom:10px">🚀 লাইভ কুইজ শুরু করুন</h3>
+    <label class="sub">সেশন / শিক্ষার্থীর নাম</label><input id="cLabel" class="inp" value="HSC কমার্স মডেল টেস্ট">
+    <div class="grid2">
+      <div><label class="sub">টপিক</label><select id="cTopic"></select></div>
+      <div><label class="sub">প্রশ্ন সংখ্যা</label><input id="cCount" type="number" class="inp" value="5" min="1"></div>
+      <div><label class="sub">ফিডব্যাক মোড</label><select id="cMode"><option value="instant">তাৎক্ষণিক</option><option value="end">কুইজ শেষে</option></select></div>
+      <div><label class="sub">টাইমার (সেকেন্ড)</label><select id="cTMode"><option value="per_q">প্রতি প্রশ্ন (৩০স)</option><option value="total">মোট কুইজ (৩মি)</option><option value="none">টাইমার নেই</option></select></div>
+      <div><label class="sub">সঠিক নম্বর (+)</label><input id="cPos" type="number" step="0.5" class="inp" value="1"></div>
+      <div><label class="sub">নেগেটিভ (-)</label><input id="cNeg" type="number" step="0.25" class="inp" value="0.25"></div>
+    </div>
+    <div style="display:flex;gap:12px;font-size:12.5px;margin-bottom:12px">
+      <label><input id="cShufQ" type="checkbox" checked> প্রশ্ন শাফেল</label>
+      <label><input id="cShufO" type="checkbox" checked> অপশন শাফেল</label>
+    </div>
+    <button id="startBtn" class="btn" style="width:100%">পরীক্ষা শুরু করুন</button>
+  </div>
+  <div class="card"><h3 style="font-size:14px;margin-bottom:8px">🕒 সাম্প্রতিক কুইজ হিস্ট্রি</h3><div id="histList"></div></div>
+</div>
+
+<div id="vArena" class="hidden">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span id="aProg">প্রশ্ন ১/৫</span><span id="aTime" style="color:var(--amb)">⏱️ 00:30</span><button id="abortBtn" class="btn-del">শেষ করুন</button></div>
+    <div class="prog"><div id="aBar" class="prog-in" style="width:0%"></div></div>
+    <div id="aTopic" class="pill" style="margin-bottom:8px">টপিক</div>
+    <h2 id="aQ" style="font-size:16px;margin-bottom:12px;line-height:1.45"></h2>
+    <div id="aOpts"></div>
+    <div id="aFb" class="card hidden" style="margin-top:10px;padding:11px;font-size:12.5px"></div>
+    <div style="display:flex;justify-content:space-between;margin-top:12px"><button id="skipBtn" class="btn-sec">⏭️ স্কিপ</button><button id="nextBtn" class="btn">পরবর্তী →</button></div>
+  </div>
+</div>
+
+<div id="vBank" class="hidden">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 id="bHead">➕ নতুন MCQ যোগ</h3><button id="togBulk" class="btn-sec">📋 Bulk Add</button></div>
+    <div id="singleBox">
+      <input id="bQ" class="inp" placeholder="প্রশ্ন লিখুন...">
+      <div class="grid2"><input id="bA" class="inp" placeholder="অপশন A"><input id="bB" class="inp" placeholder="অপশন B"><input id="bC" class="inp" placeholder="অপশন C"><input id="bD" class="inp" placeholder="অপশন D"></div>
+      <div class="grid2"><select id="bAns"><option value="0">সঠিক: A</option><option value="1">সঠিক: B</option><option value="2">সঠিক: C</option><option value="3">সঠিক: D</option></select><input id="bTop" class="inp" placeholder="টপিক (যেমন: হিসাববিজ্ঞান)"></div>
+      <input id="bExp" class="inp" placeholder="ব্যাখ্যা (ঐচ্ছিক)">
+      <button id="bSave" class="btn" style="width:100%">প্রশ্ন সেভ করুন</button>
+    </div>
+    <div id="bulkBox" class="hidden">
+      <p class="sub" style="margin-bottom:6px">ফরম্যাট: প্রশ্ন | A | B | C | D | সঠিক(A-D) | টপিক | ব্যাখ্যা</p>
+      <textarea id="bulkTxt" rows="4"></textarea>
+      <button id="bulkGo" class="btn" style="width:100%">⚡ একসাথে ইম্পোর্ট করুন</button>
+    </div>
+  </div>
+  <div class="card"><input id="bSearch" class="inp" placeholder="🔍 প্রশ্ন খুঁজুন..." style="margin-top:0"><div id="bList"></div></div>
+</div>
+
+<div id="vWeak" class="hidden">
+  <div class="card" style="background:linear-gradient(135deg,#e11d48,#4f46e5);color:#fff">
+    <h3>🎯 দুর্বল টপিক ও ভুল প্রশ্ন রিভিশন</h3>
+    <p style="font-size:12px;opacity:.9;margin:6px 0 12px">ভুল ও স্কিপ করা প্রশ্নগুলো নিয়ে সরাসরি রিভিশন কুইজ দিন।</p>
+    <button id="weakQuizBtn" class="btn" style="background:#fff;color:#be123c;width:100%">রিভিশন কুইজ শুরু করুন</button>
+  </div>
+  <div class="card"><h3 style="font-size:14px;margin-bottom:8px">📈 বিষয়ভিত্তিক অ্যাকিউরেসি</h3><div id="accList"></div></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><h3 style="font-size:14px">⚠️ ভুল প্রশ্নসমূহ</h3><button id="clrWeakBtn" class="btn-del">সব ক্লিয়ার</button></div><div id="wList"></div></div>
+</div>
+
+<div id="vResult" class="hidden">
+  <div style="display:flex;justify-content:space-between;margin-bottom:10px" class="no-print"><button onclick="sw('Setup')" class="btn-sec">← সেটআপ</button><button id="printBtn" class="btn">🖨️ প্রিন্ট / PDF সেভ</button></div>
+  <div id="resCard" class="card"></div>
+</div>
+
+<nav class="nav">
+  <button class="nb on" data-v="Setup"><span>🚀</span><span>কুইজ</span></button>
+  <button class="nb" data-v="Bank"><span>📚</span><span>প্রশ্নব্যাংক</span></button>
+  <button class="nb" data-v="Weak"><span>🎯</span><span>উইক টপিক</span></button>
+  <button class="nb" data-v="Result"><span>📄</span><span>রেজাল্ট</span></button>
+</nav>
+<div id="toast" class="toast"></div>
+<script>
+const bn=['০','১','২','৩','৪','৫','৬','৭','৮','৯'], L=['A','B','C','D'];
+const toBn=v=>String(v).replace(/\d/g,d=>bn[d]);
+const STARTER=[
+  {id:'c1',q:'মৌলিক হিসাব সমীকরণ কোনটি?',opts:['A = L + E','A = L - E','L = A + E','E = A + L'],ans:0,topic:'হিসাববিজ্ঞান',exp:'সম্পদ (A) = দায় (L) + মালিকানাস্বত্ব (E)।'},
+  {id:'c2',q:'অগ্রিম প্রদত্ত খরচ কোন ধরনের হিসাব?',opts:['দায়','চলতি সম্পদ','আয়','মালিকানাস্বত্ব'],ans:1,topic:'হিসাববিজ্ঞান',exp:'ভবিষ্যতে সুবিধা পাওয়া যাবে বলে অগ্রিম খরচ চলতি সম্পদ।'},
+  {id:'c3',q:'ব্যবস্থাপনার প্রথম কাজ কোনটি?',opts:['সংগঠন','পরিকল্পনা','নির্দেশনা','নিয়ন্ত্রণ'],ans:1,topic:'ব্যবসায় সংগঠন',exp:'ভবিষ্যৎ কাজের আগাম সিদ্ধান্ত নেওয়াকে পরিকল্পনা বলে।'},
+  {id:'c4',q:'চাহিদা ও দামের মধ্যে সম্পর্ক কীরূপ?',opts:['সমমুখী','বিপরীতমুখী','সমানুপাতিক','সম্পর্কহীন'],ans:1,topic:'অর্থনীতি',exp:'দাম বাড়লে চাহিদা কমে এবং দাম কমলে চাহিদা বাড়ে।'},
+  {id:'c5',q:'বাইনারি সংখ্যা (1011)₂ এর দশমিক মান কত?',opts:['9','11','13','14'],ans:1,topic:'ICT',exp:'8 + 0 + 2 + 1 = 11।'},
+  {id:'c6',q:'বিপণনের মূল লক্ষ্য কী?',opts:['শুধু পণ্য উৎপাদন','ভোক্তার সন্তুষ্টি অর্জন','বিজ্ঞাপন দেওয়া','মূল্য কমানো'],ans:1,topic:'উৎপাদন ও বিপণন',exp:'আধুনিক বিপণনের মূল লক্ষ্য ভোক্তার চাহিদা ও সন্তুষ্টি পূরণ।'},
+  {id:'c7',q:'He is senior ___ me in service.',opts:['than','to','over','from'],ans:1,topic:'ইংরেজি গ্রামার',exp:'Senior, junior-এর পর preposition "to" বসে।'},
+  {id:'c8',q:'রেওয়ামিল তৈরি করা হয় মূলত কী যাচাই করতে?',opts:['নিট লাভ','গাণিতিক শুদ্ধতা','নগদ তহবিল','সম্পদ'],ans:1,topic:'হিসাববিজ্ঞান',exp:'খতিয়ানের জেরগুলোর গাণিতিক শুদ্ধতা যাচাই করতে রেওয়ামিল হয়।'}
+];
+
+function load(){
+  let r=''; try{if(window.ArenaBridge)r=ArenaBridge.loadData();}catch(e){}
+  if(!r)try{r=localStorage.getItem('study_arena_hsc')||'';}catch(e){}
+  if(r)try{const p=JSON.parse(r);if(p&&p.qs)return p;}catch(e){}
+  return{dark:false,snd:true,xp:0,qs:STARTER,weak:{},stats:{},hist:[]};
+}
+let S=load(), ses=null, tInt=null, editId=null, actx=null;
+function save(){
+  const j=JSON.stringify(S);
+  try{localStorage.setItem('study_arena_hsc',j);}catch(e){}
+  try{if(window.ArenaBridge)ArenaBridge.saveData(j);}catch(e){}
+  kpi();
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200);}
+function beep(k){
+  if(!S.snd)return;
+  try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+    const o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime;
+    o.frequency.value=k==='ok'?780:k==='bad'?180:520;g.gain.setValueAtTime(0.1,n);g.gain.exponentialRampToValueAtTime(0.001,n+0.2);
+    o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+0.22);
+  }catch(e){}
+}
+function shuf(a){const c=[...a];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}return c;}
+
+function kpi(){
+  document.body.classList.toggle('dark',!!S.dark);
+  sndBtn.textContent=S.snd?'🔊':'🔇'; xpPill.textContent='⚡ '+toBn(S.xp)+' XP';
+  kQ.textContent=toBn(S.qs.length)+' টি';
+  kW.textContent=toBn(Object.values(S.weak).filter(x=>x>0).length)+' টি';
+  const tps=[...new Set(S.qs.map(x=>x.topic))];
+  cTopic.innerHTML=`<option value="ALL">সব বিষয় (${toBn(S.qs.length)})</option>`+tps.map(t=>`<option value="${t}">${t}</option>`).join('');
+  histList.innerHTML=S.hist.slice(0,5).map(h=>`<div onclick="showRep('${h.id}')" style="padding:9px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-size:12.5px"><span>${h.label}</span><b>${toBn(h.pct)}% (${h.grade})</b></div>`).join('')||'<p class="sub">এখনো কোনো কুইজ দেওয়া হয়নি।</p>';
+}
+
+function sw(v){
+  if(v!=='Arena'&&tInt){clearInterval(tInt);tInt=null;}
+  ['Setup','Arena','Bank','Weak','Result'].forEach(x=>document.getElementById('v'+x).classList.toggle('hidden',x!==v));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='Bank')rBank(); if(v==='Weak')rWeak(); if(v==='Result')rRes(S.hist[0]);
+}
+document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>sw(b.dataset.v));
+thmBtn.onclick=()=>{S.dark=!S.dark;save();};
+sndBtn.onclick=()=>{S.snd=!S.snd;save();toast(S.snd?'সাউন্ড অন':'সাউন্ড অফ');};
+
+function launch(pool,label){
+  if(!pool.length)return toast('কোনো প্রশ্ন নেই!');
+  const qList=(cShufQ.checked?shuf(pool):pool).slice(0,Math.max(1,Number(cCount.value)||5)).map(q=>{
+    let ops=q.opts.map((t,i)=>({t,ok:i===q.ans})); if(cShufO.checked)ops=shuf(ops);
+    return{...q,pOps:ops.map(x=>x.t),pAns:ops.findIndex(x=>x.ok)};
+  });
+  const tm=cTMode.value;
+  ses={label,mode:cMode.value,pos:Number(cPos.value)||1,neg:Number(cNeg.value)||0,tm,sec:tm==='per_q'?30:tm==='total'?180:-1,idx:0,t0:Date.now(),qs:qList,ans:qList.map(()=>({st:'un',ch:null,mk:0}))};
+  sw('Arena'); rArena(); startTimer();
+}
+
+function startTimer(){
+  if(tInt)clearInterval(tInt);
+  if(!ses||ses.tm==='none'){aTime.textContent='⏱️ ∞';return;}
+  if(ses.tm==='per_q')ses.sec=30;
+  const draw=()=>{const m=String(Math.floor(ses.sec/60)).padStart(2,'0'),s=String(ses.sec%60).padStart(2,'0');aTime.textContent=`⏱️ ${m}:${s}`;};
+  draw();
+  tInt=setInterval(()=>{ses.sec--;draw();if(ses.sec<=0){beep('bad');if(ses.tm==='total')finish();else skipQ();}},1000);
+}
+
+function rArena(){
+  const q=ses.qs[ses.idx], a=ses.ans[ses.idx], tot=ses.qs.length, inst=ses.mode==='instant', done=a.st!=='un';
+  aProg.textContent=`প্রশ্ন ${toBn(ses.idx+1)}/${toBn(tot)}`; aBar.style.width=Math.round((ses.idx+1)*100/tot)+'%';
+  aTopic.textContent=q.topic; aQ.textContent=q.q;
+  aOpts.innerHTML=q.pOps.map((t,i)=>{
+    let cl='opt';
+    if(!inst&&a.ch===i)cl+=' sel';
+    else if(inst&&done){if(i===q.pAns)cl+=' ok';else if(i===a.ch)cl+=' bad';}
+    return`<button class="${cl}" ${inst&&done?'disabled':''} onclick="pick(${i})"><span class="obadge">${L[i]}</span><span>${t}</span></button>`;
+  }).join('');
+  if(inst&&done){
+    aFb.classList.remove('hidden');
+    aFb.innerHTML=(a.st==='ok'?'✅ সঠিক উত্তর!':'❌ ভুল/স্কিপ! সঠিক: '+L[q.pAns]+'. '+q.pOps[q.pAns])+(q.exp?'<br>💡 '+q.exp:'');
+  }else aFb.classList.add('hidden');
+  nextBtn.textContent=ses.idx===tot-1?'ফলাফল ✓':'পরবর্তী →';
+}
+
+window.pick=i=>{
+  const q=ses.qs[ses.idx], a=ses.ans[ses.idx];
+  if(ses.mode==='instant'&&a.st!=='un')return;
+  a.ch=i; const ok=i===q.pAns;
+  a.st=ok?'ok':'bad'; a.mk=ok?ses.pos:-ses.neg;
+  if(ses.mode==='instant'){beep(ok?'ok':'bad');recOut(q,ok);}
+  rArena();
+};
+
+function recOut(q,ok){
+  S.stats[q.topic]=S.stats[q.topic]||{r:0,t:0}; S.stats[q.topic].t++; if(ok)S.stats[q.topic].r++;
+  if(!ok)S.weak[q.id]=(S.weak[q.id]||0)+1;
+  else if(S.weak[q.id]){S.weak[q.id]--;if(S.weak[q.id]<=0)delete S.weak[q.id];}
+}
+
+function skipQ(){
+  const q=ses.qs[ses.idx], a=ses.ans[ses.idx];
+  if(a.st==='un'){a.st='skip';a.mk=0;if(ses.mode==='instant')recOut(q,false);} // Bug Fixed: no double count in 'end' mode!
+  goNext();
+}
+
+function goNext(){
+  const a=ses.ans[ses.idx]; if(ses.mode==='end'&&a.st==='un'){a.st='skip';a.mk=0;}
+  if(ses.idx<ses.qs.length-1){ses.idx++;if(ses.tm==='per_q')ses.sec=30;rArena();}else finish();
+}
+
+function finish(){
+  if(tInt){clearInterval(tInt);tInt=null;}
+  if(ses.mode==='end')ses.qs.forEach((q,i)=>recOut(q,ses.ans[i].st==='ok'));
+  let ok=0,bad=0,sk=0,net=0,max=ses.qs.length*ses.pos;
+  const items=ses.qs.map((q,i)=>{
+    const a=ses.ans[i]; net+=a.mk;
+    if(a.st==='ok')ok++;else if(a.st==='bad')bad++;else sk++;
+    return{q:q.q,topic:q.topic,st:a.st,ch:a.ch!==null?q.pOps[a.ch]:'স্কিপ',ans:q.pOps[q.pAns],exp:q.exp,mk:a.mk};
+  });
+  net=Math.max(0,Number(net.toFixed(2)));
+  const pct=Math.round(net*100/Math.max(0.1,max)), grade=pct>=80?'A+':pct>=70?'A':pct>=60?'B':pct>=40?'C':'Fail';
+  S.xp+=(ok*10)+15;
+  const rep={id:'r'+Date.now(),label:ses.label,dt:new Date().toLocaleString('bn-BD'),ok,bad,sk,net,max,pct,grade,sec:Math.round((Date.now()-ses.t0)/1000),items};
+  S.hist.unshift(rep); if(S.hist.length>15)S.hist.pop();
+  ses=null; save(); sw('Result');
+}
+
+function rBank(){
+  const q=bSearch.value.toLowerCase();
+  bList.innerHTML=S.qs.filter(x=>!q||x.q.toLowerCase().includes(q)||x.topic.toLowerCase().includes(q)).map((x,i)=>`
+    <div style="padding:10px;border-bottom:1px solid var(--border)">
+      <div style="display:flex;justify-content:space-between"><span class="pill">${x.topic}</span><button class="btn-del" onclick="delQ('${x.id}')">মুছুন</button></div>
+      <div style="font-weight:700;font-size:13.5px;margin:4px 0">${toBn(i+1)}. ${x.q}</div>
+      <div class="sub" style="color:var(--sec)">সঠিক: ${x.opts[x.ans]}</div>
+    </div>`).join('');
+}
+window.delQ=id=>{S.qs=S.qs.filter(x=>x.id!==id);delete S.weak[id];save();rBank();};
+
+function rWeak(){
+  accList.innerHTML=Object.entries(S.stats).map(([t,v])=>{const p=Math.round(v.r*100/v.t);return`<div style="margin-bottom:8px;font-size:12px"><div>${t}: ${toBn(p)}%</div><div class="prog"><div class="prog-in" style="width:${p}%"></div></div></div>`;}).join('')||'<p class="sub">এখনো ডেটা নেই</p>';
+  wList.innerHTML=Object.keys(S.weak).map(id=>{const q=S.qs.find(x=>x.id===id);return q?`<div style="padding:8px;border-bottom:1px solid var(--border)"><b>${q.q}</b><div class="sub" style="color:var(--sec)">সঠিক: ${q.opts[q.ans]}</div></div>`:'';}).join('')||'<p class="sub">কোনো দুর্বল প্রশ্ন নেই!</p>';
+}
+
+function rRes(r){
+  if(!r){resCard.innerHTML='<p class="sub">আগে একটি কুইজ সম্পন্ন করুন।</p>';return;}
+  resCard.innerHTML=`<h3>${r.label}</h3><div class="sub" style="margin-bottom:10px">${r.dt}</div>
+    <div class="grid2" style="margin-bottom:12px">
+      <div class="kpi"><div><div class="kpi-l">নিট স্কোর</div><div class="kpi-v">${toBn(r.net)} / ${toBn(r.max)}</div></div><span>🏆</span></div>
+      <div class="kpi"><div><div class="kpi-l">গ্রেড ও %</div><div class="kpi-v">${toBn(r.pct)}% (${r.grade})</div></div><span>📊</span></div>
+    </div>
+    ${r.items.map((x,i)=>`<div style="padding:9px;border-left:4px solid ${x.st==='ok'?'var(--sec)':x.st==='bad'?'var(--rose)':'var(--amb)'};background:var(--bg);border-radius:10px;margin-bottom:8px;font-size:12.5px">
+      <b>${toBn(i+1)}. ${x.q}</b><br>আপনার উত্তর: ${x.ch} | <span style="color:var(--sec)">সঠিক: ${x.ans}</span>${x.exp?'<br><span class="sub">💡 '+x.exp+'</span>':''}</div>`).join('')}`;
+}
+window.showRep=id=>{const r=S.hist.find(x=>x.id===id);if(r){sw('Result');rRes(r);}};
+
+startBtn.onclick=()=>launch(cTopic.value==='ALL'?S.qs:S.qs.filter(x=>x.topic===cTopic.value),cLabel.value||'কুইজ');
+weakQuizBtn.onclick=()=>launch(S.qs.filter(q=>S.weak[q.id]>0),'🎯 রিভিশন কুইজ');
+clrWeakBtn.onclick=()=>{S.weak={};save();rWeak();};
+abortBtn.onclick=()=>{if(tInt)clearInterval(tInt);ses=null;save();sw('Setup');};
+skipBtn.onclick=skipQ; nextBtn.onclick=goNext; bSearch.oninput=rBank;
+togBulk.onclick=()=>{singleBox.classList.toggle('hidden');bulkBox.classList.toggle('hidden');};
+bSave.onclick=()=>{
+  const opts=[bA.value.trim(),bB.value.trim(),bC.value.trim(),bD.value.trim()];
+  if(!bQ.value.trim()||opts.some(x=>!x))return toast('সব ঘর পূরণ করুন');
+  S.qs.unshift({id:'q'+Date.now(),q:bQ.value.trim(),opts,ans:Number(bAns.value),topic:bTop.value.trim()||'সাধারণ',exp:bExp.value.trim()});
+  [bQ,bA,bB,bC,bD,bExp].forEach(x=>x.value=''); save(); rBank(); toast('প্রশ্ন সেভ হয়েছে!');
+};
+bulkGo.onclick=()=>{
+  let c=0; bulkTxt.value.split('\n').forEach((l,i)=>{const p=l.split('|').map(x=>x.trim());if(p.length>=6){const a={A:0,B:1,C:2,D:3}[p[5].toUpperCase()]??0;S.qs.unshift({id:'b'+Date.now()+i,q:p[0],opts:[p[1],p[2],p[3],p[4]],ans:a,topic:p[6]||'সাধারণ',exp:p[7]||''});c++;}});
+  bulkTxt.value=''; save(); rBank(); toast(toBn(c)+'টি প্রশ্ন যোগ হয়েছে!');
+};
+printBtn.onclick=()=>{if(window.ArenaBridge)ArenaBridge.printResult();else window.print();};
+kpi();
+</script></body></html>
