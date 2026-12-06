@@ -60,7 +60,7 @@ class ArenaBridge(private val act: Activity, private val web: WebView) {
                 val name = m.optString("name", "")
                 val methods = m.optJSONArray("supportedGenerationMethods")?.toString() ?: ""
                 if (methods.contains("generateContent") && name.contains("gemini") && !name.contains("tts") && !name.contains("image") && !name.contains("audio") && !name.contains("robotics")) {
-                    if (name.contains("flash")) return name
+                    if (name.contains("2.0-flash") || name.contains("flash-lite")) return name; if (name.contains("flash") && fallback.isEmpty()) fallback = name
                     if (fallback.isEmpty()) fallback = name
                 }
             }
@@ -80,7 +80,7 @@ class ArenaBridge(private val act: Activity, private val web: WebView) {
                 }
                 val url = URL("https://generativelanguage.googleapis.com/v1beta/$model:generateContent?key=$key")
                 val conn = (url.openConnection() as HttpURLConnection).apply {
-                    requestMethod = "POST"; doOutput = true; connectTimeout = 15000; readTimeout = 35000
+                    requestMethod = "POST"; doOutput = true; connectTimeout = 20000; readTimeout = 90000
                     setRequestProperty("Content-Type", "application/json")
                 }
                 conn.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
